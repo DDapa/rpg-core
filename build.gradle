@@ -30,7 +30,7 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    implementation fg.deobf("com.github.DDapa:rpg-api:ffef86e7df979467394ed64660d4c55c37cc6eea")
+    implementation fg.deobf("com.github.DDapa:rpg-api:af0e3e897ff661eb1f7676e210ab7b3cdbcc764e")
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
