@@ -1,5 +1,7 @@
 package dev.ddapa.rpg.core;
 
+import dev.ddapa.rpg.api.RpgServices;
+import dev.ddapa.rpg.core.api.CoreCharacterApi;
 import dev.ddapa.rpg.core.data.RpgWorldData;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -17,6 +19,8 @@ public final class RpgCoreMod {
     public static final Logger LOGGER = LogManager.getLogger();
 
     public RpgCoreMod() {
+        RpgServices.registerCharacterApi(new CoreCharacterApi());
+
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(this::commonSetup);
         MinecraftForge.EVENT_BUS.register(this);
