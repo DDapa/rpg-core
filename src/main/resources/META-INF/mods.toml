@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rpg_core"
+version="${file.jarVersion}"
+displayName="RPG Core"
+authors="DDapa"
+description='''
+Central character data and class definitions for the modular RPG system.
+'''
+
+[[dependencies.rpg_core]]
+modId="forge"
+mandatory=true
+versionRange="[40.3.12,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpg_core]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.18.2,1.19)"
+ordering="NONE"
+side="BOTH"
