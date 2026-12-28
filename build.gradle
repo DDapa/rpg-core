@@ -24,8 +24,14 @@ minecraft {
     }
 }
 
-repositories {}
-dependencies { minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}" }
+repositories {
+    maven { url = 'https://jitpack.io' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf("com.github.DDapa:rpg-api:4196501c7435bdd7e6ce0b5ed7daaedec9410fb1")
+}
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
