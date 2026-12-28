@@ -3,13 +3,10 @@ plugins {
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[5.1,5.2)'
 }
-
 version = mod_version
 group = mod_group_id
-
 base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
 minecraft {
     mappings channel: 'official', version: minecraft_version
     runs {
@@ -23,22 +20,15 @@ minecraft {
         server { args '--nogui' }
     }
 }
-
-repositories {
-    maven { url = 'https://jitpack.io' }
-}
-
+repositories { maven { url = 'https://jitpack.io' } }
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // This mod already supplies Minecraft/Forge; the shared API must not resolve them transitively.
     implementation(fg.deobf("com.github.DDapa:rpg-api:89a1a7d796be382c3711f77f8313ff75a0da43c8")) {
-        // Forge is already supplied by this mod's Minecraft dependency.
-        // Excluding it prevents ForgeGradle from trying to remap Forge transitively.
-        exclude group: 'net.minecraftforge', module: 'forge'
+        transitive = false
     }
 }
-
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
-
 jar {
     manifest {
         attributes([
