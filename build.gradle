@@ -24,7 +24,7 @@ repositories { maven { url = 'https://jitpack.io' } }
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     // This mod already supplies Minecraft/Forge; the shared API must not resolve them transitively.
-    implementation(fg.deobf("com.github.DDapa:rpg-api:6b23b7574eaf5652d00ba519dce0f2ea903771cc")) {
+    implementation(fg.deobf("com.github.DDapa:rpg-api:543b8d40f1f217652dd38b3e319497b2841d5679")) {
         transitive = false
     }
 }
