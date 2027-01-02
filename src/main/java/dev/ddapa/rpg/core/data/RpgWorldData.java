@@ -32,12 +32,19 @@ public final class RpgWorldData extends SavedData {
         return Collections.unmodifiableMap(characters);
     }
 
-    /** Returns false if this Minecraft UUID already owns a character. */
     public boolean createCharacter(UUID playerId, CharacterClass characterClass) {
         if (characters.containsKey(playerId)) return false;
         characters.put(playerId, new CharacterProfile(playerId, characterClass, System.currentTimeMillis()));
         setDirty();
         return true;
+    }
+
+    public boolean addExperience(UUID playerId, long amount) {
+        CharacterProfile profile = characters.get(playerId);
+        if (profile == null || amount <= 0L) return false;
+        boolean changed = profile.addExperience(amount);
+        if (changed) setDirty();
+        return changed;
     }
 
     @Override
@@ -48,6 +55,8 @@ public final class RpgWorldData extends SavedData {
             entry.putUUID("PlayerId", profile.getPlayerId());
             entry.putString("Class", profile.getCharacterClass().getId());
             entry.putLong("CreatedAt", profile.getCreatedAt());
+            entry.putInt("RpgLevel", profile.getLevel());
+            entry.putLong("RpgExperience", profile.getExperience());
             list.add(entry);
         }
         tag.put("Characters", list);
@@ -63,7 +72,10 @@ public final class RpgWorldData extends SavedData {
             try {
                 UUID playerId = entry.getUUID("PlayerId");
                 CharacterClass characterClass = CharacterClass.byId(entry.getString("Class"));
-                data.characters.put(playerId, new CharacterProfile(playerId, characterClass, entry.getLong("CreatedAt")));
+                int level = entry.contains("RpgLevel", Tag.TAG_INT) ? entry.getInt("RpgLevel") : 1;
+                long experience = entry.contains("RpgExperience", Tag.TAG_LONG) ? entry.getLong("RpgExperience") : 0L;
+                data.characters.put(playerId, new CharacterProfile(playerId, characterClass,
+                        entry.getLong("CreatedAt"), level, experience));
             } catch (IllegalArgumentException ignored) {
                 // Ignore invalid or obsolete entries to keep the world loadable.
             }
